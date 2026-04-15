@@ -51,6 +51,7 @@ const config = {
     ({
       navbar: {
         title: 'Knowledge Base',
+        style: 'dark',
         items: [
           {
             type: 'docSidebar',
@@ -66,7 +67,7 @@ const config = {
         ],
       },
       footer: {
-        style: 'dark',
+        style: 'light',
         links: [
           {
             title: 'Content',
@@ -76,13 +77,51 @@ const config = {
                 to: '/',
               },
               {
+                label: 'Documentation',
+                href: '#',
+              },
+              {
+                label: 'Guides',
+                href: '#',
+              },
+            ],
+          },
+          {
+            title: 'Community',
+            items: [
+              {
                 label: 'GitHub',
                 href: 'https://github.com/thuan2172001/knowledge-base',
+              },
+              {
+                label: 'Issues',
+                href: 'https://github.com/thuan2172001/knowledge-base/issues',
+              },
+              {
+                label: 'Discussions',
+                href: 'https://github.com/thuan2172001/knowledge-base/discussions',
+              },
+            ],
+          },
+          {
+            title: 'Resources',
+            items: [
+              {
+                label: 'Blog',
+                href: '#',
+              },
+              {
+                label: 'FAQ',
+                href: '#',
+              },
+              {
+                label: 'Contact',
+                href: '#',
               },
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} Knowledge Base. Built with Docusaurus.`,
+        copyright: `© ${new Date().getFullYear()} Knowledge Base. Built with Docusaurus & React. All rights reserved.`,
       },
       prism: {
         theme: prismThemes.github,

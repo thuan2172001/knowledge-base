@@ -4,18 +4,18 @@ alwaysApply: true
 ---
 
 ## Documentation Organization
-- All docs in `docs/` subfolders use date-based organization: `docs/<subfolder>/YYYY-MM-DD/`
+- All docs in `.cursor/docs/` subfolders use date-based organization: `.cursor/docs/<subfolder>/YYYY-MM-DD/`
 - Use ISO date format: `2025-08-25`
 - File names: concise, no dates (date in folder path)
-- Save detailed plans to `docs/plans/YYYY-MM-DD/`
-- Save research and brainstorming discussions to `docs/brainstorm/YYYY-MM-DD/`
+- Save detailed plans to `.cursor/docs/plans/YYYY-MM-DD/`
+- Save research and brainstorming discussions to `.cursor/docs/brainstorm/YYYY-MM-DD/`
 - Add docs cleanup task when session ends
 
 ## Document purposes
-- Plan files go into `docs/plans/...``
-- Guide files go into `docs/guides/...``
-- Issues and Bugs invesgitations go into `docs/investigations/...``
-- Progresses, updates go into `docs/notes/...``
+- Plan files go into `.cursor/docs/plans/...``
+- Guide files go into `.cursor/docs/guides/...``
+- Issues and Bugs invesgitations go into `.cursor/docs/investigations/...``
+- Progresses, updates go into `.cursor/docs/notes/...``
 - Tasks for features or updates go into `tasks/...``
 - Bugs go into `bugs/...``
 
