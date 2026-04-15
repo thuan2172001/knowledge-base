@@ -1,0 +1,14 @@
+{
+  "buildCommand": "npm run build",
+  "devCommand": "npm run start",
+  "installCommand": "npm ci",
+  "framework": "docusaurus-2",
+  "outputDirectory": "build",
+  "rootDirectory": "docs-website",
+  "env": [
+    {
+      "key": "ENVIRONMENT",
+      "value": "production"
+    }
+  ]
+}

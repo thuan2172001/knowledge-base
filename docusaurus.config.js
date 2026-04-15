@@ -1,0 +1,100 @@
+// @ts-check
+import { themes as prismThemes } from 'prism-react-renderer';
+
+/** @type {import('@docusaurus/types').Config} */
+const config = {
+  title: 'Knowledge Base',
+  tagline: 'Shared knowledge and documentation',
+  favicon: 'img/favicon.ico',
+
+  url: 'https://your-domain.vercel.app',
+  baseUrl: '/',
+
+  organizationName: 'thuan2172001',
+  projectName: 'knowledge-base',
+  deploymentBranch: 'gh-pages',
+
+  onBrokenLinks: 'throw',
+
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en'],
+  },
+
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
+  },
+
+  presets: [
+    [
+      'classic',
+      /** @type {import('@docusaurus/preset-classic').Options} */
+      ({
+        docs: {
+          sidebarPath: './sidebars.js',
+          editUrl: 'https://github.com/thuan2172001/knowledge-base/tree/main/',
+          routeBasePath: '/',
+          path: './docs/content',
+        },
+        blog: false,
+        theme: {
+          customCss: './src/css/custom.css',
+        },
+      }),
+    ],
+  ],
+
+  themeConfig:
+    /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
+    ({
+      navbar: {
+        title: 'Knowledge Base',
+        items: [
+          {
+            type: 'docSidebar',
+            sidebarId: 'docs',
+            position: 'left',
+            label: 'Topics',
+          },
+          {
+            href: 'https://github.com/thuan2172001/knowledge-base',
+            label: 'GitHub',
+            position: 'right',
+          },
+        ],
+      },
+      footer: {
+        style: 'dark',
+        links: [
+          {
+            title: 'Content',
+            items: [
+              {
+                label: 'All Topics',
+                to: '/',
+              },
+              {
+                label: 'GitHub',
+                href: 'https://github.com/thuan2172001/knowledge-base',
+              },
+            ],
+          },
+        ],
+        copyright: `Copyright © ${new Date().getFullYear()} Knowledge Base. Built with Docusaurus.`,
+      },
+      prism: {
+        theme: prismThemes.github,
+        darkTheme: prismThemes.dracula,
+        additionalLanguages: ['solidity', 'rust', 'python', 'bash'],
+      },
+      colorMode: {
+        defaultMode: 'light',
+        disableSwitch: false,
+        respectPrefersColorScheme: true,
+      },
+    }),
+};
+
+export default config;
