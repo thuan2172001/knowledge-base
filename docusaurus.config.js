@@ -51,7 +51,10 @@ const config = {
     ({
       navbar: {
         title: 'Knowledge Base',
-        style: 'dark',
+        logo: {
+          alt: 'Knowledge Base',
+          src: 'img/favicon.ico',
+        },
         items: [
           {
             type: 'docSidebar',
@@ -63,8 +66,10 @@ const config = {
             href: 'https://github.com/thuan2172001/knowledge-base',
             label: 'GitHub',
             position: 'right',
+            className: 'navbar__item--github',
           },
         ],
+        hideOnScroll: false,
       },
       footer: {
         style: 'light',
