@@ -11,10 +11,10 @@ npm start
 # Visit http://localhost:3000
 
 # Create topic
-mkdir -p docs/content/my-topic
+mkdir -p src/documentation/my-topic
 
 # Create topic overview (00-index.md)
-cat > docs/content/my-topic/00-index.md << 'EOF'
+cat > src/documentation/my-topic/00-index.md << 'EOF'
 ---
 title: My Topic
 ---
@@ -29,7 +29,7 @@ Topic overview...
 EOF
 
 # Add first article (01-introduction.md)
-cat > docs/content/my-topic/01-introduction.md << 'EOF'
+cat > src/documentation/my-topic/01-introduction.md << 'EOF'
 ---
 title: Introduction
 ---
@@ -40,7 +40,7 @@ Content...
 EOF
 
 # Publish
-git add docs/content/
+git add src/documentation/
 git commit -m "Add: My Topic"
 git push origin feature/branch
 # Create PR → Merge → Auto-deploy ✅
@@ -49,7 +49,7 @@ git push origin feature/branch
 ## Architecture
 
 ### Content
-- **docs/content/** - Only place for markdown files
+- **src/documentation/** - Only place for markdown files (formerly docs/content/)
 - Organized by topics (folders)
 - **index.md** - Master summary (NOT numbered)
 - Topic files use numbering: 00-index.md (overview), 01-..., 02-..., etc.
@@ -60,43 +60,49 @@ git push origin feature/branch
 - **docusaurus.config.js** - Site config
 - **sidebars.js** - Auto-discovers topics
 - **package.json** - Dependencies
-- **src/** - Styling
+- **src/css/** - Styling
 
-### Deployment
-- GitHub Actions watches main
-- On merge: auto-build + deploy
-- Vercel hosts the site
+### Documentation Output (Root)
+- **docs/plans/** - Project plans (Cursor output)
+- **docs/notes/** - Session notes (Cursor output)
+- **docs/investigations/** - Bug investigations (Cursor output)
+- **docs/guides/** - Guides (Cursor output)
 
 ## File Structure
 
 ```
 knowledge-base/
-├── docs/content/                          # Content ONLY
-│   ├── index.md                           # Master summary (NOT numbered)
+├── src/documentation/                         # Content ONLY
+│   ├── index.md                               # Master summary (NOT numbered)
 │   ├── zero-knowledge-proofs/
-│   │   ├── 00-index.md                   # Topic overview
-│   │   ├── 01-getting-started.md         # Article 1
-│   │   ├── 02-fundamentals.md            # Article 2
-│   │   ├── 03-snarks-vs-starks.md        # Article 3
+│   │   ├── 00-index.md                        # Topic overview
+│   │   ├── 01-getting-started.md              # Article 1
+│   │   ├── 02-fundamentals.md                 # Article 2
+│   │   ├── 03-snarks-vs-starks.md             # Article 3
 │   │   ├── snarks/
-│   │   │   ├── 00-index.md               # Subtopic overview
-│   │   │   ├── 01-groth16.md             # Subtopic article 1
-│   │   │   └── 02-plonk.md               # Subtopic article 2
+│   │   │   ├── 00-index.md                    # Subtopic overview
+│   │   │   ├── 01-groth16.md                  # Subtopic article 1
+│   │   │   └── 02-plonk.md                    # Subtopic article 2
 │   │   └── starks/
-│   │       ├── 00-index.md               # Subtopic overview
-│   │       └── 01-cairo.md               # Subtopic article 1
+│   │       ├── 00-index.md                    # Subtopic overview
+│   │       └── 01-cairo.md                    # Subtopic article 1
 │   └── [other-topics]/
 │
 ├── Configuration (Root)
 │   ├── docusaurus.config.js
 │   ├── sidebars.js
 │   ├── package.json
-│   ├── src/
+│   ├── src/css/
 │   └── vercel.json
 │
-└── Documentation (Root)
-    ├── README.md                          # This file
-    └── .github/workflows/                 # CI/CD
+├── Documentation Output (Root) - For Cursor
+│   ├── docs/
+│   │   ├── plans/                             # Project plans
+│   │   ├── notes/                             # Session notes
+│   │   ├── investigations/                    # Bug investigations
+│   │   └── guides/                            # Guides
+│   ├── README.md
+│   └── .github/workflows/                     # CI/CD
 ```
 
 ## Naming Convention
@@ -125,9 +131,9 @@ knowledge-base/
 ### Create New Topic
 
 ```bash
-mkdir -p docs/content/cloud-computing
+mkdir -p src/documentation/cloud-computing
 
-cat > docs/content/cloud-computing/00-index.md << 'EOF'
+cat > src/documentation/cloud-computing/00-index.md << 'EOF'
 ---
 title: Cloud Computing
 ---
@@ -148,7 +154,7 @@ EOF
 
 ```bash
 # Article 1
-cat > docs/content/cloud-computing/01-introduction.md << 'EOF'
+cat > src/documentation/cloud-computing/01-introduction.md << 'EOF'
 ---
 title: Introduction
 ---
@@ -159,7 +165,7 @@ Content...
 EOF
 
 # Article 2
-cat > docs/content/cloud-computing/02-aws.md << 'EOF'
+cat > src/documentation/cloud-computing/02-aws.md << 'EOF'
 ---
 title: AWS Services
 ---
@@ -170,7 +176,7 @@ Amazon Web Services overview...
 EOF
 
 # Article 3
-cat > docs/content/cloud-computing/03-architecture.md << 'EOF'
+cat > src/documentation/cloud-computing/03-architecture.md << 'EOF'
 ---
 title: Architecture
 ---
@@ -184,9 +190,9 @@ EOF
 ### With Subtopics
 
 ```bash
-mkdir -p docs/content/cloud-computing/services
+mkdir -p src/documentation/cloud-computing/services
 
-cat > docs/content/cloud-computing/services/00-index.md << 'EOF'
+cat > src/documentation/cloud-computing/services/00-index.md << 'EOF'
 ---
 title: Cloud Services
 ---
@@ -196,7 +202,7 @@ title: Cloud Services
 Overview...
 EOF
 
-cat > docs/content/cloud-computing/services/01-compute.md << 'EOF'
+cat > src/documentation/cloud-computing/services/01-compute.md << 'EOF'
 ---
 title: Compute Services
 ---
@@ -206,7 +212,7 @@ title: Compute Services
 EC2, Lambda, etc...
 EOF
 
-cat > docs/content/cloud-computing/services/02-storage.md << 'EOF'
+cat > src/documentation/cloud-computing/services/02-storage.md << 'EOF'
 ---
 title: Storage Services
 ---
@@ -309,9 +315,9 @@ Navigation menu automatically created!
 
 ## Publishing Workflow
 
-1. **Write** - Create numbered `.md` files in `docs/content/`
+1. **Write** - Create numbered `.md` files in `src/documentation/`
 2. **Test** - Run `npm start` locally
-3. **Commit** - `git add docs/content/` + commit
+3. **Commit** - `git add src/documentation/` + commit
 4. **Push** - `git push origin feature/branch`
 5. **PR** - Create PR on GitHub
 6. **Merge** - Approve and merge to main
@@ -330,7 +336,7 @@ npm run clear      # Clear cache
 
 ## Key Principles
 
-1. **Content in `docs/content/` only** - Nothing else
+1. **Content in `src/documentation/` only** - Nothing else
 2. **Markdown with frontmatter** - Every file needs `title:`
 3. **Number all files** - 00-index.md, 01-..., 02-..., etc.
 4. **Flat structure** - Articles in topic folder (no subfolders needed)
@@ -388,7 +394,7 @@ npm start
 ```
 
 **Content doesn't appear:**
-- Check file in `docs/content/`
+- Check file in `src/documentation/`
 - Check frontmatter: `---title: ...---`
 - Check numbering (00, 01, 02, etc.)
 - Restart npm start
@@ -405,16 +411,16 @@ npm start
 ## Examples
 
 View example topics:
-- `docs/content/zero-knowledge-proofs/` - Complete ZKP topic
-- `docs/content/zero-knowledge-proofs/snarks/` - Subtopic example
-- `docs/content/zero-knowledge-proofs/snarks/01-groth16.md` - Article example
+- `src/documentation/zero-knowledge-proofs/` - Complete ZKP topic
+- `src/documentation/zero-knowledge-proofs/snarks/` - Subtopic example
+- `src/documentation/zero-knowledge-proofs/snarks/01-groth16.md` - Article example
 
 ## For Development
 
 **Local development:**
 ```bash
 npm start
-# Edit docs/content/ files
+# Edit src/documentation/ files
 # Changes appear instantly at http://localhost:3000
 ```
 
@@ -447,7 +453,7 @@ No manual deployment needed!
 
 ## Contributing
 
-1. Write content in `docs/content/` with numbering
+1. Write content in `src/documentation/` with numbering
 2. Use `00-index.md` for overviews
 3. Number articles: `01-...`, `02-...`, etc.
 4. Test locally with `npm start`

@@ -116,7 +116,7 @@ jobs:
               issue_number: context.issue.number,
               owner: context.repo.owner,
               repo: context.repo.repo,
-              body: '✅ Documentation deployed to Vercel!\n\n[View live site](https://your-domain.vercel.app)'
+              body: 'Documentation deployed to Vercel!\n\n[View live site](https://your-domain.vercel.app)'
             })
 
   pr-check:
@@ -133,5 +133,5 @@ jobs:
               issue_number: context.issue.number,
               owner: context.repo.owner,
               repo: context.repo.repo,
-              body: '✅ Documentation build successful! This PR is ready for review.'
+              body: 'Documentation build successful! This PR is ready for review.'
             })

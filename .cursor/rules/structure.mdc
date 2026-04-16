@@ -5,49 +5,48 @@ alwaysApply: true
 
 ## Key Folders and Files
 
-This document provides a high-level overview of the mindx-atlas project structure for first-time readers.
+This document provides a high-level overview of the knowledge-base project structure for first-time readers.
 
 ### Project Structure
 
-**mindx-atlas** is a unified repository designed as a navigation and AI context hub for API layers, services, apps, MCP endpoints, and agents. It follows a structured approach with an incubator area for new projects and graduated areas for mature components.
+**knowledge-base** is a content-driven knowledge platform with Docusaurus. Content is auto-published from markdown files.
 
 ### Root Level
 
-Currently, the project is in its initial setup phase with minimal structure:
-
 - `.github/` - GitHub configuration and workflows
-- `docs/ - Documentation and planning materials
-- `tools/` - Top level tools, used to orchestrate and setup sub-modules
+- `docs/` - Cursor output (plans, notes, investigations, guides)
+- `src/documentation/` - Knowledge base content (markdown files)
+- `tools/` - Build tools and scripts
 
 ### Key Directories
 
 #### `.github/workflows/`
-Contains GitHub Actions workflows, including Claude AI integration
+Contains GitHub Actions workflows for CI/CD
 
-#### `docs/`
+#### `docs/` - For Cursor Output
 Documentation hub with organized subdirectories:
 - **`docs/plans/`** - Contains project roadmaps and planning documents
-- **`docs/notes/`** Contain notes after updates
-- **`docs/investigations/`** Contain issues and bugs investigations
-- **`docs/guides/`** Contain user and AI guide
+- **`docs/notes/`** - Contain notes after updates
+- **`docs/investigations/`** - Contain issues and bugs investigations
+- **`docs/guides/`** - Contain user and AI guides
 
-### `tools/`
-Top-level tools, used to orchestrate and setup sub-modules
+#### `src/documentation/` - Knowledge Base Content
+Docusaurus content directory:
+- Only place for markdown files
+- Organized by topics (folders)
+- Auto-discovered by Docusaurus
+- Auto-sorted by numbering (00-, 01-, 02-, etc.)
 
-### `apis/`
-API Layer, usually expose and server GraphQL or Rest API for app or consumer
-
-## `services/`
-Micro-services, usually unexposed, business-domain-specfic services for API layer to call. Micro-services do not directly call each other
-
-## `mcps/`
-Thin MCP (Model Context Protocol) services, helping AI model interact with the system 
-
-## `agents/`
-AI agents, background or on-request
+#### `src/css/`
+Styling and custom CSS
 
 ### Important Files
-- package.json
+- `package.json` - Dependencies and scripts
+- `docusaurus.config.js` - Docusaurus configuration
+- `sidebars.js` - Auto-generates navigation sidebar
+- `vercel.json` - Vercel deployment config
 
 ## Rules
 - Keep the build and scripts at top-level lightweight and simple
+- Content goes in `src/documentation/` only
+- Cursor output goes in `docs/` (plans, notes, investigations, guides)

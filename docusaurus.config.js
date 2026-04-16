@@ -36,7 +36,7 @@ const config = {
           sidebarPath: './sidebars.js',
           editUrl: 'https://github.com/thuan2172001/knowledge-base/tree/main/',
           routeBasePath: '/',
-          path: './docs/content',
+          path: './src/documentation',
         },
         blog: false,
         theme: {
@@ -51,22 +51,16 @@ const config = {
     ({
       navbar: {
         title: 'Knowledge Base',
-        logo: {
-          alt: 'Knowledge Base',
-          src: 'img/favicon.ico',
-        },
         items: [
           {
             type: 'docSidebar',
             sidebarId: 'docs',
-            position: 'left',
             label: 'Topics',
           },
           {
             href: 'https://github.com/thuan2172001/knowledge-base',
             label: 'GitHub',
             position: 'right',
-            className: 'navbar__item--github',
           },
         ],
         hideOnScroll: false,
