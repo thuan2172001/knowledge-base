@@ -8,3 +8,6 @@ node_modules/
 .vscode/
 .docusaurus/
 docs/
+
+# Allow .cursor/docs for Cursor output tracking
+!.cursor/docs/
